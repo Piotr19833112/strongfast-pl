@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>strongfast.pl — Twoja Inteligentna Dieta i Trening</title>
+
+  <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F6F4EF',
+            ink: '#14171F',
+            coral: '#FF5C35',
+            coralHover: '#E64A26',
+            sage: '#4A7C59',
+            sageLight: '#E8F1EB',
+            sand: '#EBE7DF',
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(20, 23, 31, 0.08)',
+            dock: '0 18px 40px -12px rgba(20, 23, 31, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      background-color: #F6F4EF;
+      color: #14171F;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .glass-dock {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(20, 23, 31, 0.08);
+    }
+    .bento-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 23, 31, 0.07);
+      box-shadow: 0 10px 30px -14px rgba(20, 23, 31, 0.07);
+      border-radius: 1.5rem;
+    }
+    input[type="range"] { accent-color: #FF5C35; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @media print {
+      header, nav, footer, .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .bento-card { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-coral/20 selection:text-ink">
+
+  <!-- ===================================================================== -->
+  <!-- 1. EKRAN REJESTRACJI I LOGOWANIA                                      -->
+  <!-- ===================================================================== -->
+  <section id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-10">
+    <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Editorial Hero -->
+      <div class="lg:col-span-7 bg-ink text-white rounded-[2rem] p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-coral/25 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-sage/30 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-coral text-white flex items-center justify-center font-display font-bold text-lg shadow-lg">SF</div>
+            <span class="font-display font-bold text-2xl tracking-tight">strongfast<span class="text-coral">.pl</span></span>
+          </div>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-white/90">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Edycja 2026 PL
+          </span>
+        </div>
+
+        <div class="relative z-10 my-10 sm:my-14">
+          <p class="text-coral font-semibold text-xs uppercase tracking-[0.2em] mb-4">Inteligentny planer diety i treningu</p>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold leading-[1.08] tracking-tight">
+            Twoje ciało.<br />
+            Twoje kalorie.<br />
+            <span class="text-coral">Nowy plan każdego dnia.</span>
+          </h1>
+          <p class="text-white/70 text-sm sm:text-base mt-5 max-w-lg leading-relaxed">
+            Załóż darmowe konto i korzystaj z planera posiłków z ilustracjami, rysunków ćwiczeń SVG, przycisku <strong>Zrealizowano</strong> z automatycznym bilansem przed/po treningu oraz zaawansowanego przelicznika makro i ruchu.
+          </p>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-3 gap-4 pt-6 border-t border-white/10 text-xs text-white/60">
+          <div><div class="font-display text-2xl font-bold text-white">7 dni</div>Zmienny jadłospis</div>
+          <div><div class="font-display text-2xl font-bold text-coral">MET</div>Przelicznik ruchu</div>
+          <div><div class="font-display text-2xl font-bold text-white">100%</div>W języku polskim</div>
+        </div>
+      </div>
+
+      <!-- Formularz -->
+      <div class="lg:col-span-5 bento-card p-7 sm:p-10 flex flex-col justify-center">
+        <div class="inline-flex bg-sand p-1 rounded-xl w-full mb-6">
+          <button id="auth-tab-login" onclick="switchAuthMode('login')" class="flex-1 py-2.5 text-sm font-bold rounded-lg bg-white text-ink shadow-sm transition">Logowanie</button>
+          <button id="auth-tab-register" onclick="switchAuthMode('register')" class="flex-1 py-2.5 text-sm font-bold rounded-lg text-ink/60 hover:text-ink transition">Rejestracja</button>
+        </div>
+
+        <h2 id="auth-heading" class="font-display text-2xl font-bold text-ink">Witaj ponownie!</h2>
+        <p id="auth-sub" class="text-sm text-ink/60 mt-1 mb-6">Zaloguj się, aby wrócić do swojego planu dnia.</p>
+
+        <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div id="auth-name-group" class="hidden">
+            <label class="block text-xs font-bold uppercase tracking-wider text-ink/70 mb-1.5">Twoje imię</label>
+            <input id="auth-name" type="text" placeholder="np. Piotr" class="w-full px-4 py-3 rounded-xl bg-canvas border border-ink/10 focus:border-coral focus:outline-none text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-ink/70 mb-1.5">Adres e-mail</label>
+            <input id="auth-email" type="email" required placeholder="jan@strongfast.pl" class="w-full px-4 py-3 rounded-xl bg-canvas border border-ink/10 focus:border-coral focus:outline-none text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-ink/70 mb-1.5">Hasło</label>
+            <input id="auth-password" type="password" required minlength="4" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-canvas border border-ink/10 focus:border-coral focus:outline-none text-sm font-medium" />
+          </div>
+          <div id="auth-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></div>
+          <button id="auth-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-coral hover:bg-coralHover text-white font-display font-bold text-sm transition shadow-lg shadow-coral/25">
+            Zaloguj się do strongfast.pl
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-ink/10 text-center">
+          <p class="text-xs text-ink/55 mb-2.5">Chcesz od razu zobaczyć aplikację w akcji?</p>
+          <button onclick="loginDemoAccount()" class="w-full py-2.5 rounded-xl border border-ink/15 hover:border-coral text-xs font-bold text-ink hover:text-coral transition">
+            Uruchom konto demonstracyjne
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. GŁÓWNA APLIKACJA                                                   -->
+  <!-- ===================================================================== -->
+  <div id="main-app" class="hidden flex-1 flex flex-col">
+
+    <!-- Górny nagłówek -->
+    <header class="sticky top-0 z-30 px-4 sm:px-6 lg:px-8 pt-4 pb-2 no-print">
+      <div class="max-w-7xl mx-auto glass-dock rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-soft">
+        <!-- Klikalne logo wracające na Pulpit -->
+        <button type="button" onclick="goHome()" title="Wróć na stronę główną" class="flex items-center gap-3 text-left group cursor-pointer">
+          <div class="w-9 h-9 rounded-xl bg-ink group-hover:bg-coral text-white flex items-center justify-center font-display font-bold text-sm transition">SF</div>
+          <div>
+            <span class="font-display font-bold text-lg tracking-tight leading-none block text-ink">strongfast<span class="text-coral">.pl</span></span>
+            <span class="text-[11px] font-medium text-ink/50 hidden sm:block">Twój inteligentny plan dnia</span>
+          </div>
+        </button>
+
+        <!-- Menu Desktopowe -->
+        <div class="hidden lg:flex items-center gap-1 bg-sand/70 p-1 rounded-full">
+          <button data-tab="dashboard" class="top-nav-btn px-4 py-1.5 rounded-full text-xs font-bold transition">Pulpit</button>
+          <button data-tab="meals" class="top-nav-btn px-4 py-1.5 rounded-full text-xs font-bold transition">Posiłki</button>
+          <button data-tab="workout" class="top-nav-btn px-4 py-1.5 rounded-full text-xs font-bold transition">Trening</button>
+          <button data-tab="converter" class="top-nav-btn px-4 py-1.5 rounded-full text-xs font-bold transition">Przelicznik</button>
+          <button data-tab="shopping" class="top-nav-btn px-4 py-1.5 rounded-full text-xs font-bold transition">Zakupy</button>
+          <button data-tab="profile" class="top-nav-btn px-4 py-1.5 rounded-full text-xs font-bold transition">Profil</button>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sand/70 text-xs font-bold text-ink">
+            <span class="w-2 h-2 rounded-full bg-coral"></span>
+            <span id="header-kcal-pill">2100 kcal</span>
+          </div>
+          <button onclick="switchTab('profile')" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white border border-ink/10 hover:border-coral/50 transition">
+            <div id="user-avatar" class="w-7 h-7 rounded-full bg-ink text-white text-xs font-display font-bold flex items-center justify-center">PK</div>
+            <span id="user-name-label" class="text-xs font-bold text-ink hidden sm:inline">Piotr</span>
+          </button>
+          <button onclick="logout()" title="Wyloguj się" class="p-2 rounded-xl text-ink/60 hover:text-coral hover:bg-coral/10 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Główna treść -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8">
+      <!-- Pasek wyboru dnia tygodnia -->
+      <div id="day-bar" class="hidden mb-6 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-bold uppercase tracking-widest text-ink/50">Harmonogram tygodniowy</span>
+          <span id="active-day-title" class="font-display font-bold text-sm text-coral"></span>
+        </div>
+        <div id="day-pills-container" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <div id="app-content" class="animate-fade-up"></div>
+    </main>
+
+    <!-- Stopka -->
+    <footer class="mt-auto pb-28 lg:pb-8 pt-4 px-4 text-center">
+      <div class="max-w-7xl mx-auto border-t border-ink/10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink/55">
+        <span>© 2026 <strong class="text-ink">strongfast.pl</strong> — Inteligentna Dieta i Trening</span>
+        <span class="font-semibold text-ink">created by Piotr Kędziora</span>
+      </div>
+    </footer>
+
+    <!-- Pływający Dock (Mobile & Tablet) -->
+    <nav class="lg:hidden fixed bottom-4 inset-x-0 z-40 flex justify-center px-2 pointer-events-none no-print">
+      <div class="pointer-events-auto glass-dock rounded-full p-1.5 shadow-dock flex items-center gap-0.5 sm:gap-1 max-w-full overflow-x-auto no-scrollbar">
+        <button data-tab="dashboard" class="dock-btn px-3 py-2 rounded-full text-[11px] font-bold flex flex-col items-center gap-0.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          Pulpit
+        </button>
+        <button data-tab="meals" class="dock-btn px-3 py-2 rounded-full text-[11px] font-bold flex flex-col items-center gap-0.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Posiłki
+        </button>
+        <button data-tab="workout" class="dock-btn px-3 py-2 rounded-full text-[11px] font-bold flex flex-col items-center gap-0.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Trening
+        </button>
+        <button data-tab="converter" class="dock-btn px-3 py-2 rounded-full text-[11px] font-bold flex flex-col items-center gap-0.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          Licz
+        </button>
+        <button data-tab="shopping" class="dock-btn px-3 py-2 rounded-full text-[11px] font-bold flex flex-col items-center gap-0.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          Zakupy
+        </button>
+        <button data-tab="profile" class="dock-btn px-3 py-2 rounded-full text-[11px] font-bold flex flex-col items-center gap-0.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          Profil
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL PRZEPISU -->
+  <div id="recipe-modal" class="fixed inset-0 z-50 hidden bg-ink/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[1.75rem] max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 sm:p-7 shadow-2xl animate-fade-up">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <h3 id="modal-title" class="font-display text-xl font-bold text-ink leading-tight"></h3>
+        <button onclick="closeModal()" class="p-2 rounded-xl bg-sand/70 hover:bg-sand text-ink transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="space-y-4 text-sm text-ink/80"></div>
+    </div>
+  </div>
+
+  <!-- TOAST (zamiast alert()) -->
+  <div id="toast" class="fixed top-6 right-6 z-50 hidden bg-ink text-white px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 animate-fade-up">
+    <span class="w-2.5 h-2.5 rounded-full bg-coral"></span>
+    <span id="toast-text">Gotowe!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BAZA POSIŁKÓW + ILUSTRACJE SVG (bez zewnętrznych obrazków)
+    // =========================================================================
+    function getMealSVG(title, bg1, bg2, emoji) {
+      return `
+        <svg viewBox="0 0 400 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g-${emoji.codePointAt(0)}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="180" fill="url(#g-${emoji.codePointAt(0)})"/>
+          <circle cx="340" cy="40" r="70" fill="#ffffff" fill-opacity="0.22"/>
+          <circle cx="60" cy="150" r="65" fill="#14171F" fill-opacity="0.06"/>
+          <circle cx="200" cy="92" r="56" fill="#FFFFFF" fill-opacity="0.92"/>
+          <circle cx="200" cy="92" r="46" fill="none" stroke="${bg2}" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="200" y="106" text-anchor="middle" font-size="44">${emoji}</text>
+        </svg>
+      `;
+    }
+
+    const MEAL_DB = [
+      // Śniadania
+      { id: 'b1', slot: 'breakfast', name: 'Owsianka białkowa z bananem i masłem orzechowym', bg1: '#FEF3C7', bg2: '#FCD34D', emoji: '🥣',
+        tags: ['płatki owsiane', 'banan', 'masło orzechowe', 'mleko'], kcal: 460, p: 28, c: 58, f: 12,
+        ingredients: [
+          { name: 'Płatki owsiane górskie', amount: 60, unit: 'g' },
+          { name: 'Odżywka białkowa / skyr', amount: 30, unit: 'g' },
+          { name: 'Banan', amount: 100, unit: 'g' },
+          { name: 'Masło orzechowe 100%', amount: 12, unit: 'g' },
+          { name: 'Mleko 1,5% lub napój owsiany', amount: 200, unit: 'ml' },
+        ],
+        recipe: 'Zagotuj płatki na mleku (5 min), lekko przestudź i wmieszaj białko. Na wierzchu ułóż pokrojonego banana i masło orzechowe.' },
+      { id: 'b2', slot: 'breakfast', name: 'Kremowa jajecznica ze szczypiorkiem i żytnim chlebem', bg1: '#FFEDD5', bg2: '#FDBA74', emoji: '🍳',
+        tags: ['jajka', 'chleb', 'pomidor'], kcal: 440, p: 25, c: 26, f: 25,
+        ingredients: [
+          { name: 'Jaja kurze (L)', amount: 3, unit: 'szt.' },
+          { name: 'Masło klarowane', amount: 8, unit: 'g' },
+          { name: 'Chleb żytni razowy', amount: 55, unit: 'g' },
+          { name: 'Pomidor malinowy', amount: 120, unit: 'g' },
+        ],
+        recipe: 'Smaż jajka na małym ogniu ciągle mieszając. Posyp szczypiorkiem i podawaj z pomidorem oraz pieczywem.' },
+      { id: 'b3', slot: 'breakfast', name: 'Omlet z awokado i wędzonym łososiem', bg1: '#D1FAE5', bg2: '#6EE7B7', emoji: '🥑',
+        tags: ['jajka', 'awokado', 'łosoś'], kcal: 490, p: 31, c: 8, f: 37,
+        ingredients: [
+          { name: 'Jaja kurze', amount: 3, unit: 'szt.' },
+          { name: 'Łosoś wędzony', amount: 65, unit: 'g' },
+          { name: 'Awokado', amount: 65, unit: 'g' },
+          { name: 'Oliwa z oliwek', amount: 5, unit: 'g' },
+        ],
+        recipe: 'Roztrzep jajka, wylej na rozgrzaną patelnię i smaż pod przykryciem. Na gotowy omlet wyłóż plastry awokado i łososia.' },
+      // Przekąski
+      { id: 's1', slot: 'snack', name: 'Skyr naturalny z borówkami i orzechami włoskimi', bg1: '#E0E7FF', bg2: '#A5B4FC', emoji: '🫐',
+        tags: ['skyr', 'jogurt', 'orzechy', 'borówki'], kcal: 280, p: 20, c: 22, f: 12,
+        ingredients: [
+          { name: 'Jogurt Skyr naturalny', amount: 150, unit: 'g' },
+          { name: 'Borówki amerykańskie', amount: 80, unit: 'g' },
+          { name: 'Orzechy włoskie', amount: 18, unit: 'g' },
+        ],
+        recipe: 'Przełóż skyr do miseczki, posyp borówkami i posiekanymi orzechami.' },
+      { id: 's2', slot: 'snack', name: 'Serek wiejski z oliwkami i migdałami', bg1: '#F3E8FF', bg2: '#D8B4FE', emoji: '🫒',
+        tags: ['serek wiejski', 'migdały', 'oliwki'], kcal: 290, p: 17, c: 6, f: 22,
+        ingredients: [
+          { name: 'Serek wiejski', amount: 130, unit: 'g' },
+          { name: 'Migdały', amount: 20, unit: 'g' },
+          { name: 'Oliwki zielone', amount: 30, unit: 'g' },
+        ],
+        recipe: 'Wymieszaj serek z pokrojonymi oliwkami, przegryzaj migdałami.' },
+      { id: 's3', slot: 'snack', name: 'Kanapka z twarożkiem, ogórkiem i rzodkiewką', bg1: '#ECFDF5', bg2: '#86EFAC', emoji: '🥪',
+        tags: ['twaróg', 'chleb', 'ogórek'], kcal: 270, p: 18, c: 29, f: 8,
+        ingredients: [
+          { name: 'Twaróg półtłusty', amount: 80, unit: 'g' },
+          { name: 'Jogurt naturalny', amount: 25, unit: 'g' },
+          { name: 'Chleb żytni', amount: 55, unit: 'g' },
+          { name: 'Ogórek i rzodkiewka', amount: 80, unit: 'g' },
+        ],
+        recipe: 'Rozetrzyj twaróg z jogurtem i przyprawami. Rozsmaruj na pieczywie z warzywami.' },
+      // Obiady
+      { id: 'l1', slot: 'lunch', name: 'Pierś z kurczaka z ryżem basmati i brokułami', bg1: '#FFEDD5', bg2: '#FB923C', emoji: '🍗',
+        tags: ['kurczak', 'ryż', 'brokuł', 'oliwa'], kcal: 560, p: 46, c: 62, f: 12,
+        ingredients: [
+          { name: 'Pierś z kurczaka', amount: 170, unit: 'g' },
+          { name: 'Ryż basmati (suchy)', amount: 75, unit: 'g' },
+          { name: 'Brokuł świeży', amount: 180, unit: 'g' },
+          { name: 'Oliwa z oliwek', amount: 10, unit: 'g' },
+        ],
+        recipe: 'Kurczaka pokrój w kostkę, przypraw i usmaż na oliwie. Podaj z ugotowanym ryżem i brokułem na parze.' },
+      { id: 'l2', slot: 'lunch', name: 'Pieczony łosoś z kaszą gryczaną i kiszoną kapustą', bg1: '#FFE4E6', bg2: '#FDA4AF', emoji: '🐟',
+        tags: ['łosoś', 'kasza', 'oliwa'], kcal: 600, p: 38, c: 46, f: 27,
+        ingredients: [
+          { name: 'Filet z łososia', amount: 150, unit: 'g' },
+          { name: 'Kasza gryczana (sucha)', amount: 65, unit: 'g' },
+          { name: 'Kapusta kiszona', amount: 150, unit: 'g' },
+          { name: 'Oliwa z oliwek', amount: 8, unit: 'g' },
+        ],
+        recipe: 'Piecz łososia w 180°C przez 16 minut. Podaj z kaszą i surówką z kiszonej kapusty.' },
+      { id: 'l3', slot: 'lunch', name: 'Indyk w sosie pomidorowym z ziemniakami', bg1: '#FEE2E2', bg2: '#FCA5A5', emoji: '🍛',
+        tags: ['indyk', 'ziemniaki', 'pomidor', 'oliwa'], kcal: 540, p: 42, c: 54, f: 14,
+        ingredients: [
+          { name: 'Mięso z piersi indyka', amount: 160, unit: 'g' },
+          { name: 'Ziemniaki', amount: 250, unit: 'g' },
+          { name: 'Passata pomidorowa', amount: 150, unit: 'g' },
+          { name: 'Oliwa z oliwek', amount: 8, unit: 'g' },
+        ],
+        recipe: 'Duś indyka z passatą i ziołami przez 12 minut. Podaj z ugotowanymi ziemniakami.' },
+      // Kolacje
+      { id: 'd1', slot: 'dinner', name: 'Sałatka z tuńczykiem, jajkiem i oliwą', bg1: '#DCFCE7', bg2: '#86EFAC', emoji: '🥗',
+        tags: ['tuńczyk', 'jajka', 'oliwa', 'pomidor'], kcal: 390, p: 34, c: 12, f: 22,
+        ingredients: [
+          { name: 'Tuńczyk w sosie własnym', amount: 120, unit: 'g' },
+          { name: 'Jajo na twardo', amount: 1, unit: 'szt.' },
+          { name: 'Mix sałat', amount: 80, unit: 'g' },
+          { name: 'Oliwa z oliwek', amount: 12, unit: 'g' },
+        ],
+        recipe: 'Połącz sałatę, tuńczyka i jajko, skrop oliwą i sokiem z cytryny.' },
+      { id: 'd2', slot: 'dinner', name: 'Chudy twaróg z ziołami i pełnoziarnistymi grzankami', bg1: '#F1F5F9', bg2: '#CBD5E1', emoji: '🧀',
+        tags: ['twaróg', 'chleb', 'papryka', 'oliwa'], kcal: 360, p: 30, c: 34, f: 10,
+        ingredients: [
+          { name: 'Twaróg chudy', amount: 140, unit: 'g' },
+          { name: 'Chleb żytni razowy', amount: 55, unit: 'g' },
+          { name: 'Papryka żółta', amount: 100, unit: 'g' },
+          { name: 'Oliwa z oliwek', amount: 6, unit: 'g' },
+        ],
+        recipe: 'Dopraw twaróg koperkiem i pieprzem, podaj z chrupiącymi grzankami i papryką.' },
+      { id: 'd3', slot: 'dinner', name: 'Krem pomidorowy z mozzarellą light i pestkami dyni', bg1: '#FFE4E6', bg2: '#FB7185', emoji: '🍲',
+        tags: ['pomidor', 'mozzarella', 'oliwa'], kcal: 380, p: 21, c: 19, f: 23,
+        ingredients: [
+          { name: 'Passata pomidorowa', amount: 250, unit: 'g' },
+          { name: 'Mozzarella light', amount: 85, unit: 'g' },
+          { name: 'Pestki dyni', amount: 20, unit: 'g' },
+          { name: 'Oliwa z oliwek', amount: 8, unit: 'g' },
+        ],
+        recipe: 'Podgrzej passatę z bazylią i czosnkiem, podawaj z kulkami mozzarelli i pestkami.' },
+    ];
+
+    const FRIDGE_ITEMS = ['jajka', 'kurczak', 'ryż', 'kasza', 'twaróg', 'chleb', 'skyr', 'banan', 'tuńczyk', 'pomidor', 'awokado', 'oliwa'];
+    const PANTRY_DEFAULTS = ['Oliwa z oliwek', 'Płatki owsiane górskie'];
+
+    // =========================================================================
+    // 2. BAZA ĆWICZEŃ + RYSUNKI INSTRUKTAŻOWE SVG
+    // =========================================================================
+    function getExerciseDiagramSVG(name) {
+      const n = (name || '').toLowerCase();
+      if (n.includes('przysiad') || n.includes('wykrok') || n.includes('thruster') || n.includes('burpee')) {
+        return `<svg viewBox="0 0 120 100" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="120" height="100" rx="14" fill="#F6F4EF"/>
+          <line x1="20" y1="84" x2="100" y2="84" stroke="#EBE7DF" stroke-width="4"/>
+          <circle cx="58" cy="24" r="8" fill="#14171F"/>
+          <path d="M58 32 L50 56" stroke="#14171F" stroke-width="6"/>
+          <path d="M50 56 L72 60 L66 82" stroke="#14171F" stroke-width="6"/>
+          <path d="M50 56 L36 66 L36 82" stroke="#14171F" stroke-width="5" opacity="0.55"/>
+          <path d="M56 38 L78 36" stroke="#FF5C35" stroke-width="5"/>
+          <path d="M36 22 L42 28 M36 22 L30 28" stroke="#FF5C35" stroke-width="2.5"/>
+          <line x1="36" y1="22" x2="36" y2="44" stroke="#FF5C35" stroke-width="2.5" stroke-dasharray="3 3"/>
+        </svg>`;
+      }
+      if (n.includes('pompk') || n.includes('wyciskani') || n.includes('dip') || n.includes('prostowanie')) {
+        return `<svg viewBox="0 0 120 100" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="120" height="100" rx="14" fill="#F6F4EF"/>
+          <line x1="16" y1="80" x2="104" y2="80" stroke="#EBE7DF" stroke-width="4"/>
+          <circle cx="84" cy="40" r="8" fill="#14171F"/>
+          <path d="M78 46 L42 60 L22 76" stroke="#14171F" stroke-width="6"/>
+          <path d="M74 48 L74 78" stroke="#FF5C35" stroke-width="5.5"/>
+          <path d="M62 24 L62 40 M57 29 L62 24 L67 29" stroke="#FF5C35" stroke-width="2.5"/>
+        </svg>`;
+      }
+      if (n.includes('martwy') || n.includes('rdl') || n.includes('wiosłow') || n.includes('ściąganie') || n.includes('face pull') || n.includes('superman')) {
+        return `<svg viewBox="0 0 120 100" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="120" height="100" rx="14" fill="#F6F4EF"/>
+          <line x1="20" y1="84" x2="100" y2="84" stroke="#EBE7DF" stroke-width="4"/>
+          <circle cx="76" cy="34" r="8" fill="#14171F"/>
+          <path d="M70 40 L44 54" stroke="#14171F" stroke-width="6"/>
+          <path d="M44 54 L50 82" stroke="#14171F" stroke-width="6"/>
+          <path d="M62 44 L62 72" stroke="#FF5C35" stroke-width="5"/>
+          <circle cx="62" cy="76" r="5" fill="#FF5C35"/>
+          <line x1="48" y1="76" x2="76" y2="76" stroke="#14171F" stroke-width="3.5"/>
+        </svg>`;
+      }
+      if (n.includes('plank') || n.includes('deska')) {
+        return `<svg viewBox="0 0 120 100" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="120" height="100" rx="14" fill="#F6F4EF"/>
+          <line x1="16" y1="76" x2="104" y2="76" stroke="#EBE7DF" stroke-width="4"/>
+          <circle cx="88" cy="48" r="8" fill="#14171F"/>
+          <path d="M80 54 L24 62" stroke="#14171F" stroke-width="6.5"/>
+          <path d="M76 54 L76 74 L86 74" stroke="#FF5C35" stroke-width="5"/>
+          <path d="M24 62 L24 74" stroke="#14171F" stroke-width="5"/>
+          <line x1="36" y1="42" x2="68" y2="42" stroke="#4A7C59" stroke-width="2.5" stroke-dasharray="4 3"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 120 100" class="w-full h-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="120" height="100" rx="14" fill="#F6F4EF"/>
+        <line x1="20" y1="84" x2="100" y2="84" stroke="#EBE7DF" stroke-width="4"/>
+        <circle cx="60" cy="22" r="8" fill="#14171F"/>
+        <path d="M60 30 L60 58" stroke="#14171F" stroke-width="6"/>
+        <path d="M60 58 L50 82 M60 58 L70 82" stroke="#14171F" stroke-width="5.5"/>
+        <path d="M60 38 L36 32 M60 38 L84 32" stroke="#FF5C35" stroke-width="4.5"/>
+        <circle cx="34" cy="31" r="4.5" fill="#14171F"/>
+        <circle cx="86" cy="31" r="4.5" fill="#14171F"/>
+      </svg>`;
+    }
+
+    const WORKOUT_DB = {
+      gym: {
+        push: [
+          { id: 'gp1', name: 'Wyciskanie sztangi na ławce płaskiej', sets: 4, reps: '8–10', rest: '90s', cue: 'Ściągnij łopatki i opuszczaj sztangę pod kontrolą do klatki.' },
+          { id: 'gp2', name: 'Wyciskanie hantli na skosie dodatnim', sets: 3, reps: '10–12', rest: '75s', cue: 'Łokcie pod kątem 45°, pełny zakres ruchu.' },
+          { id: 'gp3', name: 'Wyciskanie żołnierskie (OHP)', sets: 3, reps: '8–10', rest: '90s', cue: 'Napnij brzuch i pośladki, nie przeprostowuj pleców.' },
+          { id: 'gp4', name: 'Wznosy hantli bokiem', sets: 4, reps: '12–15', rest: '60s', cue: 'Prowadź ruch łokciem, unikaj bujania tułowiem.' },
+          { id: 'gp5', name: 'Prostowanie ramion na wyciągu górnym', sets: 3, reps: '12–15', rest: '60s', cue: 'Łokcie trzymaj stabilnie przy żebrach.' },
+        ],
+        pull: [
+          { id: 'gpl1', name: 'Ściąganie drążka wyciągu górnego', sets: 4, reps: '10–12', rest: '75s', cue: 'Zacznij ruch od ściągnięcia łopatek w dół.' },
+          { id: 'gpl2', name: 'Wiosłowanie sztangą w opadzie', sets: 4, reps: '8–10', rest: '90s', cue: 'Proste plecy, przyciągaj sztangę w stronę pępka.' },
+          { id: 'gpl3', name: 'Face pull (ściąganie liny do twarzy)', sets: 3, reps: '15', rest: '60s', cue: 'Wzmacnia tylny akton barków i postawę.' },
+          { id: 'gpl4', name: 'Uginanie ramion z hantlami', sets: 3, reps: '10–12', rest: '60s', cue: 'Kontrolowane opuszczanie ciężaru.' },
+        ],
+        legs: [
+          { id: 'gl1', name: 'Przysiad ze sztangą', sets: 4, reps: '6–10', rest: '120s', cue: 'Kolana zgodnie z linią stóp, stabilny korpus.' },
+          { id: 'gl2', name: 'Rumuński martwy ciąg (RDL)', sets: 4, reps: '8–10', rest: '90s', cue: 'Wypychaj biodra do tyłu, sztanga blisko nóg.' },
+          { id: 'gl3', name: 'Wypychanie nóg na suwnicy', sets: 3, reps: '12', rest: '75s', cue: 'Nie blokuj kolan w górnym punkcie.' },
+          { id: 'gl4', name: 'Wspięcia na palce stojąc', sets: 4, reps: '15–20', rest: '45s', cue: 'Pauza w dolnym i górnym punkcie.' },
+        ],
+        full: [
+          { id: 'gf1', name: 'Przysiad kielichowy (Goblet squat)', sets: 3, reps: '12', rest: '75s', cue: 'Trzymaj ciężar przy klatce, proste plecy.' },
+          { id: 'gf2', name: 'Wyciskanie hantli na ławce', sets: 3, reps: '10', rest: '75s', cue: 'Pełna kontrola w fazie opuszczania.' },
+          { id: 'gf3', name: 'Wiosłowanie hantlem jednorącz', sets: 3, reps: '10 / str.', rest: '60s', cue: 'Ciągnij łokieć w stronę biodra.' },
+          { id: 'gf4', name: 'Deska (Plank)', sets: 3, reps: '45–60s', rest: '45s', cue: 'Mocno napięty brzuch i pośladki.' },
+        ],
+        core: [
+          { id: 'gc1', name: 'Deska (Plank)', sets: 3, reps: '60s', rest: '45s', cue: 'Ciało w prostej linii, równomierny oddech.' },
+          { id: 'gc2', name: 'Unoszenie nóg w zwisie', sets: 3, reps: '12–15', rest: '60s', cue: 'Kontroluj opuszczanie bez bujania.' },
+          { id: 'gc3', name: 'Przysiad z wyskokiem (interwał)', sets: 3, reps: '15', rest: '60s', cue: 'Podnieś tętno i spal dodatkowe kalorie.' },
+        ],
+      },
+      dumbbells: {
+        push: [
+          { id: 'dp1', name: 'Wyciskanie hantli na podłodze', sets: 4, reps: '10–12', rest: '75s', cue: 'Łopatki ściągnięte, powolne opuszczanie.' },
+          { id: 'dp2', name: 'Wyciskanie hantli nad głowę', sets: 3, reps: '10–12', rest: '75s', cue: 'Stabilny brzuch bez wyginania lędźwi.' },
+          { id: 'dp3', name: 'Wznosy hantli bokiem', sets: 4, reps: '12–15', rest: '60s', cue: 'Lekko ugięte łokcie.' },
+        ],
+        pull: [
+          { id: 'dpl1', name: 'Wiosłowanie dwoma hantlami w opadzie', sets: 4, reps: '10–12', rest: '75s', cue: 'Proste plecy, głowa neutralnie.' },
+          { id: 'dpl2', name: 'Wiosłowanie hantlem jednorącz', sets: 3, reps: '12 / str.', rest: '60s', cue: 'Oprzyj drugą rękę o krzesło.' },
+          { id: 'dpl3', name: 'Uginanie ramion z hantlami', sets: 3, reps: '12', rest: '60s', cue: 'Obróć nadgarstek w górnej fazie.' },
+        ],
+        legs: [
+          { id: 'dl1', name: 'Przysiad kielichowy z hantlem', sets: 4, reps: '12', rest: '75s', cue: 'Pięty przyklejone do podłoża.' },
+          { id: 'dl2', name: 'Rumuński martwy ciąg z hantlami', sets: 4, reps: '10–12', rest: '75s', cue: 'Poczuj rozciąganie dwugłowych ud.' },
+          { id: 'dl3', name: 'Wykroki chodzone z hantlami', sets: 3, reps: '10 / nogę', rest: '75s', cue: 'Długi stabilny krok.' },
+        ],
+        full: [
+          { id: 'df1', name: 'Thrusters (przysiad + wyciskanie)', sets: 3, reps: '12', rest: '75s', cue: 'Płynny dynamiczny ruch całego ciała.' },
+          { id: 'df2', name: 'Wiosłowanie hantlami', sets: 3, reps: '12', rest: '60s', cue: 'Ściągaj łopatki razem.' },
+          { id: 'df3', name: 'Pompki na hantlach', sets: 3, reps: 'max', rest: '60s', cue: 'Większy zakres ruchu dla klatki.' },
+        ],
+        core: [
+          { id: 'dc1', name: 'Deska (Plank)', sets: 3, reps: '50s', rest: '45s', cue: 'Napnij pośladki i brzuch.' },
+          { id: 'dc2', name: 'Wykroki naprzemienne', sets: 3, reps: '16', rest: '60s', cue: 'Utrzymuj proste plecy.' },
+        ],
+      },
+      bodyweight: {
+        push: [
+          { id: 'bp1', name: 'Pompki klasyczne', sets: 4, reps: '10–15', rest: '60s', cue: 'Ciało sztywne w jednej linii.' },
+          { id: 'bp2', name: 'Pompki Pike (na barki)', sets: 3, reps: '8–10', rest: '75s', cue: 'Biodra wysoko w kształcie litery V.' },
+          { id: 'bp3', name: 'Dipy na krześle', sets: 3, reps: '12–15', rest: '60s', cue: 'Trzymaj plecy blisko krawędzi krzesła.' },
+        ],
+        pull: [
+          { id: 'bpl1', name: 'Wiosłowanie pod stołem', sets: 4, reps: '8–12', rest: '75s', cue: 'Upewnij się, że stół jest stabilny.' },
+          { id: 'bpl2', name: 'Superman pull (ściąganie łopatek leżąc)', sets: 4, reps: '15', rest: '60s', cue: 'Mocno napinaj górę pleców.' },
+          { id: 'bpl3', name: 'Deska (Plank) z przyciąganiem kolan', sets: 3, reps: '16', rest: '45s', cue: 'Stabilne biodra.' },
+        ],
+        legs: [
+          { id: 'bl1', name: 'Przysiady z wyskokiem', sets: 4, reps: '15', rest: '60s', cue: 'Miękkie lądowanie.' },
+          { id: 'bl2', name: 'Przysiad bułgarski przy krześle', sets: 3, reps: '10 / nogę', rest: '75s', cue: 'Schodź prosto w dół.' },
+          { id: 'bl3', name: 'Mostek biodrowy jednonóż', sets: 3, reps: '12 / nogę', rest: '60s', cue: 'Ściśnij pośladek w górze.' },
+        ],
+        full: [
+          { id: 'bf1', name: 'Burpees (padnij–powstań)', sets: 3, reps: '10', rest: '75s', cue: 'Świetne na tętno i spalanie kalorii.' },
+          { id: 'bf2', name: 'Pompki', sets: 3, reps: '12', rest: '60s', cue: 'Wersja łatwiejsza: na kolanach.' },
+          { id: 'bf3', name: 'Deska (Plank)', sets: 3, reps: '45–60s', rest: '45s', cue: 'Oddychaj spokojnie.' },
+        ],
+        core: [
+          { id: 'bc1', name: 'Deska (Plank)', sets: 3, reps: '60s', rest: '45s', cue: 'Silny brzuch to zdrowy kręgosłup.' },
+          { id: 'bc2', name: 'Burpees', sets: 3, reps: '10', rest: '60s', cue: 'Dynamiczne tempo.' },
+        ],
+      },
+    };
+
+    const DAY_NAMES = ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'];
+    const DAY_SHORT = ['Pon', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob', 'Niedz'];
+
+    // =========================================================================
+    // 3. STAN APLIKACJI I SYSTEM KONT
+    // =========================================================================
+    const USERS_KEY = 'strongfast_pl_users_v3';
+    const SESSION_KEY = 'strongfast_pl_session_v3';
+
+    let authMode = 'login';
+    let currentUserEmail = null;
+    let state = null;
+    let weightChartInstance = null;
+    let dailyProgressChartInstance = null;
+    let selectedFridgeTags = [];
+
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); }
+      catch { return {}; }
+    }
+    function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+    function createDefaultData(name) {
+      return {
+        name: name || 'Piotr',
+        activeTab: 'dashboard',
+        selectedDay: (new Date().getDay() + 6) % 7,
+        profile: {
+          gender: 'male',
+          age: 29,
+          height: 180,
+          weight: 84,
+          targetWeight: 76,
+          activity: 1.55,
+          goal: 'cut',
+          weeklyRate: 0.5,
+          mealsPerDay: 4,
+          equipment: 'gym',
+          tdeeAdjustment: 0, // Auto-Pilot TDEE
+        },
+        weekPlan: {},
+        checkedMeals: {},
+        checkedExercises: {},
+        completedWorkouts: {}, // { [dayIdx]: { kcalBurned, minutes, doneAt } }
+        pantryItems: [...PANTRY_DEFAULTS],
+        checkedShopping: {},
+        consistencyHistory: [85, 100, 75, 90, 60, 100, 95, 80, 100, 90, 70, 85, 100], // 13 poprzednich dni
+      };
+    }
+
+    function saveState() {
+      if (!currentUserEmail || !state) return;
+      const users = getUsers();
+      if (users[currentUserEmail]) {
+        users[currentUserEmail].data = state;
+        saveUsers(users);
+      }
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('auth-tab-login').className = `flex-1 py-2.5 text-sm font-bold rounded-lg transition ${!isReg ? 'bg-white text-ink shadow-sm' : 'text-ink/60 hover:text-ink'}`;
+      document.getElementById('auth-tab-register').className = `flex-1 py-2.5 text-sm font-bold rounded-lg transition ${isReg ? 'bg-white text-ink shadow-sm' : 'text-ink/60 hover:text-ink'}`;
+      document.getElementById('auth-name-group').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-name').required = isReg;
+      document.getElementById('auth-heading').textContent = isReg ? 'Załóż darmowe konto' : 'Witaj ponownie!';
+      document.getElementById('auth-sub').textContent = isReg ? 'Rozpocznij plan ze strongfast.pl.' : 'Zaloguj się, aby wrócić do swojego planu dnia.';
+      document.getElementById('auth-submit-btn').textContent = isReg ? 'Zarejestruj się i ułóż plan' : 'Zaloguj się do strongfast.pl';
+      document.getElementById('auth-error').classList.add('hidden');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const pass = document.getElementById('auth-password').value;
+      const name = document.getElementById('auth-name').value.trim();
+      const users = getUsers();
+      const err = document.getElementById('auth-error');
+
+      if (authMode === 'register') {
+        if (users[email]) { err.textContent = 'To konto już istnieje.'; err.classList.remove('hidden'); return; }
+        users[email] = { password: pass, data: createDefaultData(name || email.split('@')[0]) };
+        saveUsers(users);
+        loginAs(email);
+        showToast('Konto utworzone! Witamy w strongfast.pl.');
+      } else {
+        if (!users[email] || users[email].password !== pass) { err.textContent = 'Nieprawidłowy e-mail lub hasło.'; err.classList.remove('hidden'); return; }
+        loginAs(email);
+        showToast('Zalogowano pomyślnie!');
+      }
+    }
+
+    function loginDemoAccount() {
+      const demo = 'demo@strongfast.pl';
+      const users = getUsers();
+      if (!users[demo]) {
+        users[demo] = { password: 'demo', data: createDefaultData('Piotr (Demo)') };
+        saveUsers(users);
+      }
+      loginAs(demo);
+      showToast('Uruchomiono konto demonstracyjne!');
+    }
+
+    function loginAs(email) {
+      currentUserEmail = email;
+      localStorage.setItem(SESSION_KEY, email);
+      state = getUsers()[email].data;
+      if (!state.completedWorkouts) state.completedWorkouts = {};
+      if (!state.pantryItems) state.pantryItems = [...PANTRY_DEFAULTS];
+      if (!state.consistencyHistory) state.consistencyHistory = [80, 90, 75, 100, 85, 90, 80, 95, 70, 85, 100, 90, 85];
+      for (let i = 0; i < 7; i++) ensureDayPlan(i);
+      saveState();
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      render();
+    }
+
+    function logout() {
+      currentUserEmail = null;
+      state = null;
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      showToast('Wylogowano z konta.');
+    }
+
+    // =========================================================================
+    // 4. OBLICZENIA BMR, TDEE, MAKRO, SPALANIE
+    // =========================================================================
+    function calcTargets() {
+      const p = state.profile;
+      const bmr = p.gender === 'male'
+        ? (10 * p.weight) + (6.25 * p.height) - (5 * p.age) + 5
+        : (10 * p.weight) + (6.25 * p.height) - (5 * p.age) - 161;
+      const tdee = bmr * p.activity + (p.tdeeAdjustment || 0);
+      let adj = 0;
+      if (p.goal === 'cut') adj = -(p.weeklyRate * 1100);
+      if (p.goal === 'bulk') adj = +(p.weeklyRate * 1100);
+      let targetKcal = Math.round(tdee + adj);
+      const minKcal = p.gender === 'male' ? 1500 : 1200;
+      if (targetKcal < minKcal) targetKcal = minKcal;
+
+      const protein = Math.round((targetKcal * 0.28) / 4);
+      const fat = Math.round((targetKcal * 0.27) / 9);
+      const carbs = Math.round((targetKcal * 0.45) / 4);
+      const diff = Math.abs(p.weight - p.targetWeight);
+      const weeks = p.goal === 'maintain' || p.weeklyRate === 0 ? 0 : Math.ceil(diff / p.weeklyRate);
+      const months = +(weeks / 4.33).toFixed(1);
+
+      return { bmr: Math.round(bmr), tdee: Math.round(tdee), targetKcal, protein, fat, carbs, weeks, months };
+    }
+
+    function getMealSchedule(count) {
+      if (count === 3) return [
+        { key: 'breakfast', label: 'Śniadanie', time: '08:00', share: 0.30, slot: 'breakfast' },
+        { key: 'lunch',     label: 'Obiad',     time: '13:30', share: 0.42, slot: 'lunch' },
+        { key: 'dinner',    label: 'Kolacja',   time: '19:00', share: 0.28, slot: 'dinner' },
+      ];
+      if (count === 5) return [
+        { key: 'breakfast', label: 'Śniadanie',    time: '08:00', share: 0.22, slot: 'breakfast' },
+        { key: 'snack1',    label: 'II Śniadanie', time: '11:00', share: 0.13, slot: 'snack' },
+        { key: 'lunch',     label: 'Obiad',        time: '14:30', share: 0.30, slot: 'lunch' },
+        { key: 'snack2',    label: 'Podwieczorek', time: '17:30', share: 0.13, slot: 'snack' },
+        { key: 'dinner',    label: 'Kolacja',      time: '20:30', share: 0.22, slot: 'dinner' },
+      ];
+      return [
+        { key: 'breakfast', label: 'Śniadanie',    time: '08:00', share: 0.27, slot: 'breakfast' },
+        { key: 'snack',     label: 'II Śniadanie', time: '11:30', share: 0.15, slot: 'snack' },
+        { key: 'lunch',     label: 'Obiad',        time: '15:00', share: 0.34, slot: 'lunch' },
+        { key: 'dinner',    label: 'Kolacja',      time: '18:30', share: 0.24, slot: 'dinner' },
+      ];
+    }
+
+    function pickMeal(slot, excludeId = null) {
+      let pool = MEAL_DB.filter(m => m.slot === slot);
+      if (excludeId && pool.length > 1) pool = pool.filter(m => m.id !== excludeId);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function ensureDayPlan(dayIdx) {
+      if (!state.weekPlan[dayIdx]) {
+        const sched = getMealSchedule(state.profile.mealsPerDay);
+        const meals = {};
+        sched.forEach(s => meals[s.key] = pickMeal(s.slot).id);
+        const splits = ['push', 'pull', 'legs', 'rest', 'full', 'core', 'rest'];
+        const split = splits[dayIdx % 7];
+        const exercises = split === 'rest' ? [] : (WORKOUT_DB[state.profile.equipment][split] || []).map(e => ({ ...e }));
+        state.weekPlan[dayIdx] = { meals, split, exercises };
+      }
+      return state.weekPlan[dayIdx];
+    }
+
+    function getEatenSummary(dayIdx) {
+      const t = calcTargets();
+      const plan = ensureDayPlan(dayIdx);
+      const sched = getMealSchedule(state.profile.mealsPerDay);
+      let kcal = 0, p = 0, c = 0, f = 0, mealsDone = 0;
+      sched.forEach(s => {
+        if (state.checkedMeals[`${dayIdx}_${s.key}`]) {
+          mealsDone++;
+          const m = MEAL_DB.find(x => x.id === plan.meals[s.key]);
+          if (m) {
+            const sc = (t.targetKcal * s.share) / m.kcal;
+            kcal += Math.round(m.kcal * sc);
+            p += Math.round(m.p * sc);
+            c += Math.round(m.c * sc);
+            f += Math.round(m.f * sc);
+          }
+        }
+      });
+      return { kcal, p, c, f, mealsDone, mealsTotal: sched.length };
+    }
+
+    function calcWorkoutCalories(plan) {
+      if (!plan || !plan.exercises.length) return { kcal: 0, minutes: 0 };
+      const weight = state.profile.weight;
+      const minutes = Math.max(25, plan.exercises.length * 10);
+      const met = state.profile.equipment === 'gym' ? 6.0 : state.profile.equipment === 'dumbbells' ? 5.5 : 5.0;
+      const kcal = Math.round(met * weight * (minutes / 60));
+      return { kcal, minutes };
+    }
+
+    // =========================================================================
+    // 5. NAWIGACJA I POMOCNICZE UI
+    // =========================================================================
+    function goHome() {
+      closeModal();
+      state.activeTab = 'dashboard';
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectDay(idx) {
+      state.selectedDay = idx;
+      saveState();
+      render();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function closeModal() {
+      document.getElementById('recipe-modal').classList.add('hidden');
+    }
+
+    function openMealModal(mealId, targetKcal) {
+      const m = MEAL_DB.find(x => x.id === mealId);
+      if (!m) return;
+      const sc = targetKcal / m.kcal;
+      document.getElementById('modal-title').textContent = m.name;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="h-40 rounded-2xl overflow-hidden">${getMealSVG(m.name, m.bg1, m.bg2, m.emoji)}</div>
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="bg-canvas rounded-2xl p-2.5"><div class="text-[11px] text-ink/50">Kalorie</div><div class="font-display font-bold text-coral text-lg">${Math.round(m.kcal * sc)}</div></div>
+          <div class="bg-canvas rounded-2xl p-2.5"><div class="text-[11px] text-ink/50">Białko</div><div class="font-display font-bold text-ink text-lg">${Math.round(m.p * sc)}g</div></div>
+          <div class="bg-canvas rounded-2xl p-2.5"><div class="text-[11px] text-ink/50">Węgle</div><div class="font-display font-bold text-ink text-lg">${Math.round(m.c * sc)}g</div></div>
+          <div class="bg-canvas rounded-2xl p-2.5"><div class="text-[11px] text-ink/50">Tłuszcze</div><div class="font-display font-bold text-ink text-lg">${Math.round(m.f * sc)}g</div></div>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-ink mb-2">Składniki</h4>
+          <ul class="bg-canvas rounded-2xl p-4 space-y-1.5">
+            ${m.ingredients.map(i => `<li class="flex justify-between"><span>${i.name}</span><strong class="text-sage">${i.unit === 'szt.' ? Math.max(1, Math.round(i.amount * sc)) : Math.round(i.amount * sc)} ${i.unit}</strong></li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-ink mb-1">Przygotowanie</h4>
+          <p class="leading-relaxed">${m.recipe}</p>
+        </div>
+      `;
+      document.getElementById('recipe-modal').classList.remove('hidden');
+    }
+
+    function updateChrome() {
+      const t = calcTargets();
+      const initials = (state.name || 'P').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-name-label').textContent = state.name.split(' ')[0];
+      document.getElementById('header-kcal-pill').textContent = `${t.targetKcal} kcal`;
+
+      document.querySelectorAll('.top-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `top-nav-btn px-4 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-ink text-white shadow-sm' : 'text-ink/60 hover:text-ink'}`;
+      });
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `dock-btn px-3 py-2 rounded-full text-[11px] font-bold flex flex-col items-center gap-0.5 transition ${active ? 'bg-ink text-white' : 'text-ink/60'}`;
+      });
+
+      const bar = document.getElementById('day-bar');
+      if (state.activeTab === 'meals' || state.activeTab === 'workout') {
+        bar.classList.remove('hidden');
+        document.getElementById('active-day-title').textContent = DAY_NAMES[state.selectedDay];
+        document.getElementById('day-pills-container').innerHTML = DAY_SHORT.map((d, idx) => `
+          <button onclick="selectDay(${idx})" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition ${
+            idx === state.selectedDay ? 'bg-coral text-white shadow-md shadow-coral/25' : 'bg-white border border-ink/10 text-ink/60 hover:text-ink'
+          }">${d}</button>
+        `).join('');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 6. WIDOK: PULPIT
+    // =========================================================================
+    function renderDashboard() {
+      const p = state.profile;
+      const t = calcTargets();
+      const eaten = getEatenSummary(state.selectedDay);
+      const plan = ensureDayPlan(state.selectedDay);
+      const doneWorkout = state.completedWorkouts[state.selectedDay];
+      const burnedKcal = doneWorkout ? doneWorkout.kcalBurned : 0;
+
+      const leftBefore = t.targetKcal - eaten.kcal;
+      const leftAfter = leftBefore + burnedKcal;
+      const kcalPct = Math.min(100, Math.round((eaten.kcal / t.targetKcal) * 100));
+
+      const workoutDoneRatio = plan.exercises.length === 0 ? 1 : (doneWorkout ? 1 : plan.exercises.filter((_, i) => state.checkedExercises[`${state.selectedDay}_${i}`]).length / plan.exercises.length);
+      const dayScore = Math.round(((eaten.mealsDone / eaten.mealsTotal) * 0.6 + workoutDoneRatio * 0.4) * 100);
+      const consistency14 = Math.round(([...state.consistencyHistory, dayScore].reduce((a, b) => a + b, 0)) / (state.consistencyHistory.length + 1));
+
+      const motivMsg = dayScore === 100
+        ? 'Brawo! Cel dnia zrealizowany w 100% — świetna forma! 🎉'
+        : dayScore >= 60
+          ? 'Świetna robota! Jesteś już na ostatniej prostej, trzymaj tempo! 🔥'
+          : 'Każdy odhaczony posiłek i trening przybliża Cię do celu. Lecimy! 💪';
+
+      const splitNames = { push: 'Push (Klatka/Barki)', pull: 'Pull (Plecy/Biceps)', legs: 'Nogi i Pośladki', full: 'FBW (Całe ciało)', core: 'Core & Cardio', rest: 'Dzień regeneracji' };
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-coral">${DAY_NAMES[state.selectedDay]} • Twój pulpit</p>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-ink mt-1">Cześć, ${state.name.split(' ')[0]}!</h1>
+            </div>
+            <div class="flex gap-2 no-print">
+              <button onclick="window.print()" class="px-4 py-2.5 rounded-full bg-white border border-ink/10 hover:border-coral text-xs font-bold text-ink transition">Eksportuj plan / Drukuj PDF</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Karta budżetu -->
+            <div class="lg:col-span-7 bg-ink text-white rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-coral/25 blur-2xl pointer-events-none"></div>
+              <div class="relative z-10 flex items-start justify-between">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-widest text-white/60">Budżet kaloryczny</span>
+                  <div class="font-display text-5xl font-bold mt-1.5">${t.targetKcal} <span class="text-lg font-medium text-white/50">kcal</span></div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-coral text-white text-xs font-bold">${kcalPct}% zjedzono</span>
+              </div>
+              <div class="relative z-10 mt-6">
+                <div class="h-2.5 w-full bg-white/15 rounded-full overflow-hidden mb-5">
+                  <div class="h-full bg-coral rounded-full transition-all" style="width:${kcalPct}%"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-3 text-xs">
+                  <div class="bg-white/10 rounded-2xl p-3.5"><span class="text-white/60">Białko</span><div class="font-display text-lg font-bold mt-0.5">${eaten.p} / ${t.protein}g</div></div>
+                  <div class="bg-white/10 rounded-2xl p-3.5"><span class="text-white/60">Węgle</span><div class="font-display text-lg font-bold mt-0.5">${eaten.c} / ${t.carbs}g</div></div>
+                  <div class="bg-white/10 rounded-2xl p-3.5"><span class="text-white/60">Tłuszcze</span><div class="font-display text-lg font-bold mt-0.5">${eaten.f} / ${t.fat}g</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pierścieniowy wykres postępu -->
+            <div class="lg:col-span-5 bento-card p-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display text-lg font-bold text-ink">Postęp dnia</h3>
+                <span class="px-2.5 py-1 rounded-full bg-sageLight text-sage text-xs font-bold">Spójność 14 dni: ${consistency14}%</span>
+              </div>
+              <div class="flex items-center gap-5 my-2">
+                <div class="w-32 h-32 relative shrink-0">
+                  <canvas id="dailyProgressChart"></canvas>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <span class="font-display text-2xl font-bold text-ink">${dayScore}%</span>
+                    <span class="text-[10px] text-ink/50 font-bold uppercase">Dnia</span>
+                  </div>
+                </div>
+                <div class="space-y-1.5 text-xs flex-1">
+                  <div class="flex justify-between"><span class="text-ink/60">Zjedzono:</span><strong class="text-ink">${eaten.kcal} kcal</strong></div>
+                  <div class="flex justify-between"><span class="text-ink/60">Dzisiejszy zysk:</span><strong class="text-sage">+${burnedKcal} kcal</strong></div>
+                  <div class="flex justify-between"><span class="text-ink/60">Posiłki:</span><strong class="text-ink">${eaten.mealsDone}/${eaten.mealsTotal}</strong></div>
+                  <div class="flex justify-between"><span class="text-ink/60">Trening:</span><strong class="text-ink">${doneWorkout ? 'Zrealizowano ✓' : splitNames[plan.split]}</strong></div>
+                </div>
+              </div>
+              <div class="mt-2 p-3 rounded-2xl bg-sageLight/70 border border-sage/20 text-xs font-semibold text-ink">${motivMsg}</div>
+            </div>
+
+            <!-- Karta: Bilans przed / po treningu -->
+            <div class="lg:col-span-6 bento-card p-6">
+              <h3 class="font-display text-lg font-bold text-ink mb-3">Bilans przed / po treningu</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-canvas rounded-2xl p-4">
+                  <span class="text-[11px] font-bold uppercase text-ink/50">Bez treningu (zostało)</span>
+                  <div class="font-display text-2xl font-bold text-ink mt-1">${leftBefore} <span class="text-xs font-normal text-ink/50">kcal</span></div>
+                </div>
+                <div class="bg-sageLight/80 border border-sage/20 rounded-2xl p-4">
+                  <span class="text-[11px] font-bold uppercase text-sage">Po doliczeniu treningu</span>
+                  <div class="font-display text-2xl font-bold text-sage mt-1">${leftAfter} <span class="text-xs font-normal text-sage/70">kcal</span></div>
+                </div>
+              </div>
+              <p class="text-xs text-ink/60 mt-3">${doneWorkout ? `Doliczono <strong>+${burnedKcal} kcal</strong> za wykonany trening (${doneWorkout.minutes} min).` : 'Kliknij <strong>Zrealizowano</strong> na końcu treningu, aby automatycznie doliczyć spalone kalorie.'}</p>
+            </div>
+
+            <!-- Karta PWA -->
+            <div class="lg:col-span-6 bento-card p-6 bg-canvas/60">
+              <h3 class="font-display text-lg font-bold text-ink mb-2">Zainstaluj jako aplikację (PWA)</h3>
+              <p class="text-xs text-ink/70 leading-relaxed mb-3">
+                <strong>Android / Chrome:</strong> otwórz menu (⋮) → <em>Dodaj do ekranu głównego</em>.<br />
+                <strong>iOS / Safari:</strong> dotknij ikony Udostępnij → <em>Do ekranu początkowego</em>.
+              </p>
+              <button onclick="switchTab('converter')" class="px-4 py-2 rounded-full bg-ink hover:bg-coral text-white text-xs font-bold transition no-print">Otwórz Zaawansowany Przelicznik →</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initDailyProgressChart() {
+      const ctx = document.getElementById('dailyProgressChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      if (dailyProgressChartInstance) dailyProgressChartInstance.destroy();
+      const eaten = getEatenSummary(state.selectedDay);
+      const plan = ensureDayPlan(state.selectedDay);
+      const doneWorkout = state.completedWorkouts[state.selectedDay];
+      const wRatio = plan.exercises.length === 0 ? 1 : (doneWorkout ? 1 : plan.exercises.filter((_, i) => state.checkedExercises[`${state.selectedDay}_${i}`]).length / plan.exercises.length);
+      const score = Math.round(((eaten.mealsDone / eaten.mealsTotal) * 0.6 + wRatio * 0.4) * 100);
+      dailyProgressChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: { datasets: [{ data: [score, Math.max(0, 100 - score)], backgroundColor: ['#FF5C35', '#EBE7DF'], borderWidth: 0 }] },
+        options: { responsive: true, maintainAspectRatio: true, cutout: '76%', plugins: { legend: { display: false }, tooltip: { enabled: false } } }
+      });
+    }
+
+    // =========================================================================
+    // 7. WIDOK: POSIŁKI + „LODÓWKA W 10 SEKUND”
+    // =========================================================================
+    function renderMeals() {
+      const t = calcTargets();
+      const plan = ensureDayPlan(state.selectedDay);
+      const sched = getMealSchedule(state.profile.mealsPerDay);
+      const eaten = getEatenSummary(state.selectedDay);
+
+      // Dopasowanie posiłków z lodówki
+      const fridgeMatches = selectedFridgeTags.length === 0 ? [] : MEAL_DB
+        .map(m => ({ meal: m, score: m.tags.filter(tag => selectedFridgeTags.includes(tag)).length }))
+        .filter(x => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-display text-3xl font-bold text-ink">Plan Posiłków</h2>
+              <p class="text-sm text-ink/60 mt-1">Zjedzono <strong class="text-coral">${eaten.kcal}</strong> / ${t.targetKcal} kcal • ${state.profile.mealsPerDay} posiłki</p>
+            </div>
+            <button onclick="regenerateDayMeals(${state.selectedDay})" class="self-start px-5 py-2.5 rounded-full bg-ink hover:bg-coral text-white text-xs font-bold transition no-print">↻ Wylosuj cały dzień</button>
+          </div>
+
+          <!-- Tryb Lodówka w 10 sekund -->
+          <div class="bento-card p-5 no-print">
+            <h3 class="font-display text-base font-bold text-ink mb-2">🧊 Lodówka w 10 sekund</h3>
+            <p class="text-xs text-ink/60 mb-3">Zaznacz 2–3 składniki, które masz w domu, a podpowiemy gotowy posiłek:</p>
+            <div class="flex flex-wrap gap-2">
+              ${FRIDGE_ITEMS.map(item => {
+                const active = selectedFridgeTags.includes(item);
+                return `<button onclick="toggleFridgeTag('${item}')" class="px-3 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-coral text-white' : 'bg-canvas text-ink/70 hover:text-ink'}">${item}</button>`;
+              }).join('')}
+            </div>
+            ${fridgeMatches.length ? `
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                ${fridgeMatches.map(({ meal, score }) => `
+                  <button onclick="openMealModal('${meal.id}', ${Math.round(t.targetKcal * 0.28)})" class="text-left p-3 rounded-2xl bg-sageLight/60 border border-sage/20 hover:border-sage transition">
+                    <div class="text-xs font-bold text-sage">Pasuje składników: ${score}</div>
+                    <div class="text-xs font-bold text-ink mt-1">${meal.name}</div>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${sched.map(s => {
+              const m = MEAL_DB.find(x => x.id === plan.meals[s.key]) || MEAL_DB[0];
+              const slotKcal = Math.round(t.targetKcal * s.share);
+              const sc = slotKcal / m.kcal;
+              const checked = !!state.checkedMeals[`${state.selectedDay}_${s.key}`];
+              return `
+                <div class="bento-card overflow-hidden flex flex-col justify-between transition ${checked ? 'ring-2 ring-sage bg-sageLight/25' : ''}">
+                  <div class="relative h-36 w-full overflow-hidden">
+                    ${getMealSVG(m.name, m.bg1, m.bg2, m.emoji)}
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-ink text-xs font-display font-bold shadow-sm">${s.time}</span>
+                    <button onclick="toggleMeal('${s.key}')" class="no-print absolute top-3 right-3 w-8 h-8 rounded-full border-2 flex items-center justify-center transition ${checked ? 'bg-sage border-sage text-white' : 'bg-white/95 border-ink/20 hover:border-sage'}">
+                      ${checked ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                    </button>
+                  </div>
+                  <div class="p-5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-ink/50">${s.label}</span>
+                    <h3 class="font-display text-lg font-bold text-ink mt-1 ${checked ? 'line-through opacity-60' : ''}">${m.name}</h3>
+                    <div class="flex gap-3 text-xs font-semibold text-ink/60 mt-2">
+                      <span class="text-coral font-bold">${slotKcal} kcal</span>
+                      <span>B: ${Math.round(m.p * sc)}g</span>
+                      <span>W: ${Math.round(m.c * sc)}g</span>
+                      <span>T: ${Math.round(m.f * sc)}g</span>
+                    </div>
+                    <div class="flex gap-2 mt-4 pt-3 border-t border-ink/5 no-print">
+                      <button onclick="openMealModal('${m.id}', ${slotKcal})" class="flex-1 py-2 rounded-xl bg-canvas hover:bg-sand text-xs font-bold text-ink">Przepis</button>
+                      <button onclick="swapSingleMeal(${state.selectedDay}, '${s.key}', '${s.slot}')" class="px-3.5 py-2 rounded-xl border border-ink/15 hover:border-coral text-xs font-bold text-ink hover:text-coral">Zamień</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleFridgeTag(tag) {
+      if (selectedFridgeTags.includes(tag)) selectedFridgeTags = selectedFridgeTags.filter(t => t !== tag);
+      else selectedFridgeTags.push(tag);
+      render();
+    }
+    function toggleMeal(key) {
+      const k = `${state.selectedDay}_${key}`;
+      state.checkedMeals[k] = !state.checkedMeals[k];
+      saveState(); render();
+    }
+    function swapSingleMeal(dayIdx, key, slot) {
+      const plan = ensureDayPlan(dayIdx);
+      plan.meals[key] = pickMeal(slot, plan.meals[key]).id;
+      delete state.checkedMeals[`${dayIdx}_${key}`];
+      saveState(); showToast('Posiłek wymieniony.'); render();
+    }
+    function regenerateDayMeals(dayIdx) {
+      const plan = ensureDayPlan(dayIdx);
+      getMealSchedule(state.profile.mealsPerDay).forEach(s => {
+        plan.meals[s.key] = pickMeal(s.slot, plan.meals[s.key]).id;
+        delete state.checkedMeals[`${dayIdx}_${s.key}`];
+      });
+      saveState(); showToast('Wylosowano nowe posiłki!'); render();
+    }
+
+    // =========================================================================
+    // 8. WIDOK: TRENING + PRZYCISK „ZREALIZOWANO”
+    // =========================================================================
+    function renderWorkout() {
+      const plan = ensureDayPlan(state.selectedDay);
+      const splitNames = { push: 'Trening Push', pull: 'Trening Pull', legs: 'Nogi i Pośladki', full: 'FBW (Całe ciało)', core: 'Core & Cardio', rest: 'Dzień regeneracji' };
+      const equipNames = { gym: 'Siłownia', dumbbells: 'Dom z hantlami', bodyweight: 'Dom bez sprzętu' };
+      const est = calcWorkoutCalories(plan);
+      const completed = state.completedWorkouts[state.selectedDay];
+
+      if (plan.split === 'rest') {
+        return `
+          <div class="bento-card p-10 text-center max-w-xl mx-auto mt-6">
+            <h2 class="font-display text-3xl font-bold text-ink">Dzień regeneracji</h2>
+            <p class="text-sm text-ink/60 mt-2">Postaw dziś na spokojny spacer, rozciąganie i dobry sen.</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 class="font-display text-3xl font-bold text-ink">${splitNames[plan.split]}</h2>
+              <p class="text-sm text-ink/60 mt-1">${equipNames[state.profile.equipment]} • Szacowany czas: ~${est.minutes} min • Spalanie: <strong class="text-coral">~${est.kcal} kcal</strong></p>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            ${plan.exercises.map((ex, i) => {
+              const checked = !!state.checkedExercises[`${state.selectedDay}_${i}`];
+              return `
+                <div class="bento-card p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 ${checked ? 'ring-2 ring-sage bg-sageLight/25' : ''}">
+                  <div class="w-full sm:w-28 h-24 shrink-0 rounded-2xl overflow-hidden border border-ink/5">${getExerciseDiagramSVG(ex.name)}</div>
+                  <div class="flex-1 w-full">
+                    <div class="flex items-start justify-between gap-2">
+                      <h3 class="font-display text-lg font-bold text-ink ${checked ? 'line-through opacity-60' : ''}">${ex.name}</h3>
+                      <button onclick="toggleEx(${i})" class="no-print w-7 h-7 rounded-full border-2 flex items-center justify-center shrink-0 ${checked ? 'bg-sage border-sage text-white' : 'border-ink/20 hover:border-sage'}">
+                        ${checked ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                      </button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 mt-2 text-xs font-bold">
+                      <span class="px-3 py-1 rounded-full bg-sand text-ink">${ex.sets} serie</span>
+                      <span class="px-3 py-1 rounded-full bg-sand text-ink">${ex.reps} powt.</span>
+                      <span class="px-3 py-1 rounded-full bg-coral/15 text-coral">Przerwa: ${ex.rest}</span>
+                      <button onclick="swapEx(${state.selectedDay}, ${i})" class="no-print ml-auto text-xs font-bold text-coral hover:underline">Wymień</button>
+                    </div>
+                    <p class="text-xs text-ink/65 mt-2">💡 ${ex.cue}</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Duży przycisk Zrealizowano -->
+          <div class="bento-card p-6 text-center ${completed ? 'bg-sageLight border-sage/30' : 'bg-ink text-white'}">
+            ${completed ? `
+              <h3 class="font-display text-2xl font-bold text-sage">Trening Zrealizowany! ✓</h3>
+              <p class="text-sm text-ink/70 mt-1">Automatycznie doliczono <strong>+${completed.kcalBurned} kcal</strong> do dzisiejszego bilansu na Pulpicie.</p>
+              <button onclick="undoCompleteWorkout()" class="no-print mt-4 px-5 py-2.5 rounded-full border border-ink/20 hover:border-coral text-xs font-bold text-ink transition">Cofnij zakończenie</button>
+            ` : `
+              <h3 class="font-display text-xl font-bold">Skończyłeś dzisiejszy zestaw?</h3>
+              <p class="text-xs text-white/70 mt-1 mb-4">Kliknij poniżej, aby doliczyć <strong>+${est.kcal} kcal</strong> do Twojego bilansu dnia i zaktualizować wykres postępu.</p>
+              <button onclick="completeWorkout()" class="no-print px-8 py-3.5 rounded-full bg-coral hover:bg-coralHover text-white font-display font-bold text-base shadow-lg shadow-coral/30 transition">
+                Zrealizowano (+${est.kcal} kcal)
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleEx(i) {
+      const k = `${state.selectedDay}_${i}`;
+      state.checkedExercises[k] = !state.checkedExercises[k];
+      saveState(); render();
+    }
+    function swapEx(dayIdx, idx) {
+      const plan = ensureDayPlan(dayIdx);
+      const all = Object.values(WORKOUT_DB[state.profile.equipment]).flat();
+      const cand = all.filter(e => e.id !== plan.exercises[idx].id);
+      if (cand.length) { plan.exercises[idx] = { ...cand[Math.floor(Math.random() * cand.length)] }; saveState(); showToast('Ćwiczenie wymienione.'); render(); }
+    }
+    function completeWorkout() {
+      const plan = ensureDayPlan(state.selectedDay);
+      const est = calcWorkoutCalories(plan);
+      plan.exercises.forEach((_, i) => state.checkedExercises[`${state.selectedDay}_${i}`] = true);
+      state.completedWorkouts[state.selectedDay] = { kcalBurned: est.kcal, minutes: est.minutes, doneAt: new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) };
+      saveState();
+      showToast(`Brawo! Doliczono +${est.kcal} kcal do bilansu dnia.`);
+      render();
+    }
+    function undoCompleteWorkout() {
+      delete state.completedWorkouts[state.selectedDay];
+      saveState();
+      showToast('Cofnięto zakończenie treningu.');
+      render();
+    }
+
+    // =========================================================================
+    // 9. WIDOK: ZAAWANSOWANY PRZELICZNIK
+    // =========================================================================
+    function renderConverter() {
+      const w = state.profile.weight;
+      return `
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-display text-3xl font-bold text-ink">Zaawansowany Przelicznik</h2>
+            <p class="text-sm text-ink/60 mt-1">Wszystkie obliczenia są dopasowane do Twojej obecnej wagi (<strong>${w} kg</strong>).</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Jedzenie <-> Ruch (MET) -->
+            <div class="bento-card p-6 space-y-4">
+              <h3 class="font-display text-lg font-bold text-ink">1. Jedzenie ↔ Ruch (MET)</h3>
+              <div class="flex flex-wrap gap-2">
+                ${[['Baton (250 kcal)', 250], ['Pizza 1 kawałek (300)', 300], ['Kawa latte (180)', 180], ['Burger (650)', 650]].map(([lbl, kcal]) =>
+                  `<button onclick="document.getElementById('conv-kcal').value=${kcal}; calcMet()" class="px-3 py-1 rounded-full bg-canvas hover:bg-sand text-xs font-bold">${lbl}</button>`
+                ).join('')}
+              </div>
+              <input id="conv-kcal" type="number" value="300" oninput="calcMet()" class="w-full px-4 py-2.5 rounded-xl bg-canvas border border-ink/10 font-display font-bold text-lg" />
+              <div id="conv-met-out" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+            </div>
+
+            <!-- Zamiennik makro w locie -->
+            <div class="bento-card p-6 space-y-4">
+              <h3 class="font-display text-lg font-bold text-ink">2. Zamiennik makro (węglowodany)</h3>
+              <div class="flex gap-2">
+                <input id="swap-g" type="number" value="100" oninput="calcSwap()" class="w-28 px-3 py-2 rounded-xl bg-canvas border border-ink/10 font-display font-bold" />
+                <select id="swap-src" onchange="calcSwap()" class="flex-1 px-3 py-2 rounded-xl bg-canvas border border-ink/10 text-sm font-semibold">
+                  <option value="ryz">Ryż basmati (suchy)</option>
+                  <option value="kasza">Kasza gryczana (sucha)</option>
+                  <option value="makaron">Makaron pełnoziarnisty</option>
+                  <option value="ziemniaki">Ziemniaki surowe</option>
+                  <option value="platki">Płatki owsiane</option>
+                </select>
+              </div>
+              <div id="conv-swap-out" class="bg-canvas rounded-2xl p-4 space-y-1.5 text-xs"></div>
+            </div>
+
+            <!-- Symulator wyjścia na miasto / refeedu -->
+            <div class="bento-card p-6 space-y-4">
+              <h3 class="font-display text-lg font-bold text-ink">3. Symulator wyjścia na miasto / refeedu</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-[11px] font-bold uppercase text-ink/50">Nadwyżka (kcal)</label>
+                  <input id="ref-kcal" type="number" value="900" oninput="calcRefeed()" class="w-full mt-1 px-3 py-2 rounded-xl bg-canvas border border-ink/10 font-display font-bold" />
+                </div>
+                <div><label class="text-[11px] font-bold uppercase text-ink/50">Rozłóż na dni</label>
+                  <select id="ref-days" onchange="calcRefeed()" class="w-full mt-1 px-3 py-2 rounded-xl bg-canvas border border-ink/10 text-sm font-semibold">
+                    <option value="3">3 dni</option><option value="5" selected>5 dni</option><option value="7">7 dni</option>
+                  </select>
+                </div>
+              </div>
+              <div id="conv-refeed-out" class="p-4 rounded-2xl bg-sageLight/70 border border-sage/20 text-xs font-semibold text-ink"></div>
+            </div>
+
+            <!-- Przelicznik jednostek i obróbki -->
+            <div class="bento-card p-6 space-y-4">
+              <h3 class="font-display text-lg font-bold text-ink">4. Jednostki i obróbka (surowe ↔ ugotowane)</h3>
+              <div class="flex gap-2">
+                <input id="unit-g" type="number" value="100" oninput="calcUnits()" class="w-28 px-3 py-2 rounded-xl bg-canvas border border-ink/10 font-display font-bold" />
+                <select id="unit-prod" onchange="calcUnits()" class="flex-1 px-3 py-2 rounded-xl bg-canvas border border-ink/10 text-sm font-semibold">
+                  <option value="ryz">Ryż (surowy → ugotowany)</option>
+                  <option value="kasza">Kasza (surowa → ugotowana)</option>
+                  <option value="makaron">Makaron (suchy → ugotowany)</option>
+                  <option value="kurczak">Kurczak (surowy → usmażony)</option>
+                </select>
+              </div>
+              <div id="conv-unit-out" class="bg-canvas rounded-2xl p-4 space-y-1.5 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function calcMet() {
+      const kcal = Math.max(0, parseFloat(document.getElementById('conv-kcal')?.value) || 0);
+      const w = state.profile.weight;
+      const acts = [
+        ['Szybki marsz', 4.3], ['Bieg (9 km/h)', 9.0], ['Rower (umiarkowany)', 6.8], ['Pływanie', 7.5]
+      ];
+      const out = document.getElementById('conv-met-out');
+      if (out) out.innerHTML = acts.map(([name, met]) => {
+        const mins = Math.round((kcal / (met * w)) * 60);
+        return `<div class="bg-canvas rounded-xl p-3"><span class="text-ink/60">${name}</span><div class="font-display font-bold text-base text-coral mt-0.5">${mins} min</div></div>`;
+      }).join('');
+    }
+    function calcSwap() {
+      const g = Math.max(0, parseFloat(document.getElementById('swap-g')?.value) || 0);
+      const src = document.getElementById('swap-src')?.value || 'ryz';
+      const carbPer100 = { ryz: 78, kasza: 71, makaron: 70, ziemniaki: 18, platki: 60 };
+      const labels = { ryz: 'Ryż basmati', kasza: 'Kasza gryczana', makaron: 'Makaron pełnoz.', ziemniaki: 'Ziemniaki', platki: 'Płatki owsiane' };
+      const totalCarb = (g * carbPer100[src]) / 100;
+      const out = document.getElementById('conv-swap-out');
+      if (out) out.innerHTML = `<div class="font-bold text-ink mb-1">To ok. ${totalCarb.toFixed(0)} g węglowodanów. Równoważnik:</div>` +
+        Object.keys(carbPer100).filter(k => k !== src).map(k => `<div class="flex justify-between"><span>${labels[k]}</span><strong class="text-sage">${Math.round((totalCarb / carbPer100[k]) * 100)} g</strong></div>`).join('');
+    }
+    function calcRefeed() {
+      const kcal = Math.max(0, parseFloat(document.getElementById('ref-kcal')?.value) || 0);
+      const days = parseInt(document.getElementById('ref-days')?.value, 10) || 5;
+      const perDay = Math.round(kcal / days);
+      const out = document.getElementById('conv-refeed-out');
+      if (out) out.innerHTML = `Bez paniki i głodówki! Wystarczy zmniejszyć dzienny budżet o <strong>${perDay} kcal</strong> przez najbliższe <strong>${days} dni</strong> (np. mniej o 1 łyżkę oliwy i pół kromki chleba).`;
+    }
+    function calcUnits() {
+      const g = Math.max(0, parseFloat(document.getElementById('unit-g')?.value) || 0);
+      const prod = document.getElementById('unit-prod')?.value || 'ryz';
+      const mult = { ryz: 2.8, kasza: 2.7, makaron: 2.2, kurczak: 0.78 };
+      const after = Math.round(g * mult[prod]);
+      const tbsp = (g / 15).toFixed(1);
+      const cups = (g / 180).toFixed(2);
+      const out = document.getElementById('conv-unit-out');
+      if (out) out.innerHTML = `
+        <div class="flex justify-between"><span>Waga po obróbce:</span><strong class="text-coral">${after} g</strong></div>
+        <div class="flex justify-between"><span>Łyżki stołowe (orient.):</span><strong>${tbsp} łyż.</strong></div>
+        <div class="flex justify-between"><span>Szklanki (orient.):</span><strong>${cups} szkl.</strong></div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. WIDOK: INTELIGENTNA LISTA ZAKUPÓW + KOSZYK DOMOWY
+    // =========================================================================
+    function aggregateShopping() {
+      const t = calcTargets();
+      const agg = {};
+      for (let d = 0; d < 7; d++) {
+        const plan = ensureDayPlan(d);
+        getMealSchedule(state.profile.mealsPerDay).forEach(s => {
+          const m = MEAL_DB.find(x => x.id === plan.meals[s.key]);
+          if (!m) return;
+          const sc = (t.targetKcal * s.share) / m.kcal;
+          m.ingredients.forEach(ing => {
+            const k = `${ing.name}__${ing.unit}`;
+            if (!agg[k]) agg[k] = { name: ing.name, unit: ing.unit, amount: 0 };
+            agg[k].amount += ing.unit === 'szt.' ? Math.max(1, Math.round(ing.amount * sc)) : Math.round(ing.amount * sc);
+          });
+        });
+      }
+      return Object.values(agg).sort((a, b) => a.name.localeCompare(b.name, 'pl'));
+    }
+
+    function renderShopping() {
+      const all = aggregateShopping();
+      const toBuy = all.filter(i => !state.pantryItems.includes(i.name));
+      const inPantry = all.filter(i => state.pantryItems.includes(i.name));
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-display text-3xl font-bold text-ink">Inteligentna Lista Zakupów</h2>
+              <p class="text-sm text-ink/60 mt-1">Agreguje składniki na 7 dni i odejmuje to, co już masz w domu.</p>
+            </div>
+            <button onclick="copyList()" class="self-start px-5 py-2.5 rounded-full bg-ink hover:bg-coral text-white text-xs font-bold transition no-print">Kopiuj listę do schowka</button>
+          </div>
+
+          <div class="bento-card p-5">
+            <h3 class="font-display text-base font-bold text-ink mb-3">Do kupienia (${toBuy.length})</h3>
+            <div class="divide-y divide-ink/5">
+              ${toBuy.map(it => {
+                const c = !!state.checkedShopping[it.name];
+                return `<div class="py-3 flex items-center justify-between gap-2">
+                  <button onclick="toggleShop('${it.name.replace(/'/g, "\\'")}')" class="flex items-center gap-3 text-left">
+                    <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center ${c ? 'bg-sage border-sage text-white' : 'border-ink/20'}">${c ? '✓' : ''}</span>
+                    <span class="text-sm ${c ? 'line-through text-ink/40' : 'text-ink font-medium'}">${it.name}</span>
+                  </button>
+                  <div class="flex items-center gap-3">
+                    <span class="font-display text-sm font-bold text-sage">${it.amount} ${it.unit}</span>
+                    <button onclick="togglePantry('${it.name.replace(/'/g, "\\'")}')" class="text-[11px] text-ink/50 hover:text-coral font-bold">Mam w domu</button>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bento-card p-5 bg-canvas/60">
+            <h3 class="font-display text-base font-bold text-ink mb-2">Koszyk domowy (${inPantry.length})</h3>
+            <div class="flex flex-wrap gap-2">
+              ${inPantry.length ? inPantry.map(it => `<button onclick="togglePantry('${it.name.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-full bg-white border border-ink/10 text-xs font-bold text-ink hover:border-coral">${it.name} ✕</button>`).join('') : '<span class="text-xs text-ink/50">Brak produktów w koszyku domowym.</span>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleShop(n) { state.checkedShopping[n] = !state.checkedShopping[n]; saveState(); render(); }
+    function togglePantry(n) {
+      if (state.pantryItems.includes(n)) state.pantryItems = state.pantryItems.filter(x => x !== n);
+      else state.pantryItems.push(n);
+      saveState(); render();
+    }
+    function copyList() {
+      const txt = aggregateShopping().filter(i => !state.pantryItems.includes(i.name)).map(i => `• ${i.name}: ${i.amount} ${i.unit}`).join('\n');
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Lista zakupów skopiowana!');
+    }
+
+    // =========================================================================
+    // 11. WIDOK: PROFIL (SUWAKI + AUTO-PILOT TDEE + WYKRES PROGNOZY)
+    // =========================================================================
+    function renderProfile() {
+      const p = state.profile;
+      const t = calcTargets();
+      const sRow = (name, label, val, min, max, step, unit) => `
+        <div class="bg-canvas rounded-2xl p-4 border border-ink/5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-ink/60">${label}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="nudgeSlider('${name}', -${step})" class="w-7 h-7 rounded-lg bg-white border border-ink/10 hover:border-coral font-bold">−</button>
+              <span id="lbl-${name}" class="font-display font-bold text-lg min-w-[68px] text-center">${val} <span class="text-xs font-normal text-ink/50">${unit}</span></span>
+              <button type="button" onclick="nudgeSlider('${name}', ${step})" class="w-7 h-7 rounded-lg bg-white border border-ink/10 hover:border-coral font-bold">+</button>
+            </div>
+          </div>
+          <input id="sl-${name}" name="${name}" type="range" min="${min}" max="${max}" step="${step}" value="${val}" oninput="liveUpdate('${name}', this.value, '${unit}')" class="w-full" />
+        </div>
+      `;
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-display text-3xl font-bold text-ink">Profil i Kalkulator BMR/TDEE</h2>
+              <p class="text-sm text-ink/60 mt-1">Rozsuwaj suwaki, aby na żywo przeliczyć kalorie, makro i prognozę wagi.</p>
+            </div>
+            <button onclick="exportBackup()" class="self-start px-4 py-2 rounded-full bg-white border border-ink/10 hover:border-coral text-xs font-bold text-ink">Eksport kopii JSON</button>
+          </div>
+
+          <form onsubmit="saveProfile(event)" class="bento-card p-6 sm:p-8 space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${sRow('age', 'Wiek', p.age, 16, 80, 1, 'lat')}
+              ${sRow('height', 'Wzrost', p.height, 140, 220, 1, 'cm')}
+              ${sRow('weight', 'Waga obecna', p.weight, 40, 180, 0.5, 'kg')}
+              ${sRow('targetWeight', 'Waga docelowa', p.targetWeight, 40, 160, 0.5, 'kg')}
+              ${sRow('weeklyRate', 'Tempo zmiany wagi', p.weeklyRate, 0.25, 1.0, 0.05, 'kg/tyg')}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div><label class="text-xs font-bold uppercase text-ink/60">Płeć</label>
+                <select name="gender" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-canvas border border-ink/10 text-sm font-semibold">
+                  <option value="male" ${p.gender === 'male' ? 'selected' : ''}>Mężczyzna</option>
+                  <option value="female" ${p.gender === 'female' ? 'selected' : ''}>Kobieta</option>
+                </select>
+              </div>
+              <div><label class="text-xs font-bold uppercase text-ink/60">Cel</label>
+                <select name="goal" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-canvas border border-ink/10 text-sm font-semibold">
+                  <option value="cut" ${p.goal === 'cut' ? 'selected' : ''}>Redukcja</option>
+                  <option value="maintain" ${p.goal === 'maintain' ? 'selected' : ''}>Utrzymanie</option>
+                  <option value="bulk" ${p.goal === 'bulk' ? 'selected' : ''}>Budowa masy</option>
+                </select>
+              </div>
+              <div><label class="text-xs font-bold uppercase text-ink/60">Posiłków dziennie</label>
+                <select name="mealsPerDay" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-canvas border border-ink/10 text-sm font-semibold">
+                  <option value="3" ${p.mealsPerDay == 3 ? 'selected' : ''}>3 posiłki</option>
+                  <option value="4" ${p.mealsPerDay == 4 ? 'selected' : ''}>4 posiłki</option>
+                  <option value="5" ${p.mealsPerDay == 5 ? 'selected' : ''}>5 posiłków</option>
+                </select>
+              </div>
+              <div><label class="text-xs font-bold uppercase text-ink/60">Sprzęt</label>
+                <select name="equipment" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-canvas border border-ink/10 text-sm font-semibold">
+                  <option value="gym" ${p.equipment === 'gym' ? 'selected' : ''}>Siłownia</option>
+                  <option value="dumbbells" ${p.equipment === 'dumbbells' ? 'selected' : ''}>Dom z hantlami</option>
+                  <option value="bodyweight" ${p.equipment === 'bodyweight' ? 'selected' : ''}>Dom bez sprzętu</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-ink/5">
+              <div id="live-summary" class="text-xs text-ink/70">
+                BMR: <strong>${t.bmr}</strong> • TDEE: <strong>${t.tdee}</strong> • Cel: <strong class="text-coral">${t.targetKcal} kcal</strong> (B:${t.protein}g / W:${t.carbs}g / T:${t.fat}g) • Czas: <strong class="text-sage">${t.weeks} tyg. (${t.months} mies.)</strong>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-full bg-coral hover:bg-coralHover text-white font-display font-bold text-sm shadow-lg shadow-coral/25">Zapisz i przelicz plan</button>
+            </div>
+          </form>
+
+          <!-- Auto-Pilot TDEE -->
+          <div class="bento-card p-6 space-y-3">
+            <h3 class="font-display text-lg font-bold text-ink">Adaptacyjny Auto-Pilot TDEE</h3>
+            <p class="text-xs text-ink/60">Wpisz swoją realną wagę sprzed 14 dni oraz dzisiejszą, aby precyzyjnie skalibrować cel kaloryczny.</p>
+            <div class="flex flex-wrap gap-3 items-end">
+              <div><label class="text-[11px] font-bold uppercase text-ink/50">Waga 14 dni temu</label><input id="ap-old" type="number" step="0.1" value="${(p.weight + 0.8).toFixed(1)}" class="block mt-1 w-32 px-3 py-2 rounded-xl bg-canvas border border-ink/10 font-bold" /></div>
+              <div><label class="text-[11px] font-bold uppercase text-ink/50">Waga dzisiaj</label><input id="ap-new" type="number" step="0.1" value="${p.weight}" class="block mt-1 w-32 px-3 py-2 rounded-xl bg-canvas border border-ink/10 font-bold" /></div>
+              <button onclick="runAutoPilot()" class="px-5 py-2.5 rounded-xl bg-ink hover:bg-coral text-white text-xs font-bold transition">Skalibruj cel</button>
+            </div>
+          </div>
+
+          <!-- Wykres prognozy wagi -->
+          <div class="bento-card p-6">
+            <h3 class="font-display text-lg font-bold text-ink mb-3">Prognoza wagi w czasie</h3>
+            <div class="h-60"><canvas id="weightChart"></canvas></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function nudgeSlider(name, delta) {
+      const el = document.getElementById(`sl-${name}`);
+      if (!el) return;
+      const next = Math.min(parseFloat(el.max), Math.max(parseFloat(el.min), +(parseFloat(el.value) + delta).toFixed(2)));
+      el.value = next;
+      const units = { age: 'lat', height: 'cm', weight: 'kg', targetWeight: 'kg', weeklyRate: 'kg/tyg' };
+      liveUpdate(name, next, units[name]);
+    }
+    function liveUpdate(name, val, unit) {
+      state.profile[name] = parseFloat(val);
+      const lbl = document.getElementById(`lbl-${name}`);
+      if (lbl) lbl.innerHTML = `${val} <span class="text-xs font-normal text-ink/50">${unit}</span>`;
+      const t = calcTargets();
+      const sum = document.getElementById('live-summary');
+      if (sum) sum.innerHTML = `BMR: <strong>${t.bmr}</strong> • TDEE: <strong>${t.tdee}</strong> • Cel: <strong class="text-coral">${t.targetKcal} kcal</strong> (B:${t.protein}g / W:${t.carbs}g / T:${t.fat}g) • Czas: <strong class="text-sage">${t.weeks} tyg. (${t.months} mies.)</strong>`;
+      initWeightChart();
+    }
+    function saveProfile(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.profile.gender = fd.get('gender');
+      state.profile.goal = fd.get('goal');
+      state.profile.mealsPerDay = parseInt(fd.get('mealsPerDay'), 10);
+      state.profile.equipment = fd.get('equipment');
+      state.weekPlan = {};
+      for (let i = 0; i < 7; i++) ensureDayPlan(i);
+      saveState();
+      showToast('Profil zapisany i plan przeliczony!');
+      render();
+    }
+    function runAutoPilot() {
+      const oldW = parseFloat(document.getElementById('ap-old').value);
+      const newW = parseFloat(document.getElementById('ap-new').value);
+      const diff = oldW - newW; // dodatnie = schudł
+      const expected = state.profile.weeklyRate * 2;
+      const adj = Math.round((expected - diff) * -200);
+      state.profile.tdeeAdjustment = Math.max(-350, Math.min(350, adj));
+      state.profile.weight = newW;
+      saveState();
+      showToast(`Auto-Pilot skalibrował TDEE o ${state.profile.tdeeAdjustment >= 0 ? '+' : ''}${state.profile.tdeeAdjustment} kcal!`);
+      render();
+    }
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `strongfast-pl-backup.json`;
+      a.click();
+      showToast('Kopia zapasowa JSON pobrana!');
+    }
+    function initWeightChart() {
+      const ctx = document.getElementById('weightChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      if (weightChartInstance) weightChartInstance.destroy();
+      const p = state.profile, t = calcTargets();
+      const pts = Math.max(2, Math.min(12, t.weeks > 0 ? t.weeks + 1 : 6));
+      const step = t.weeks > 0 ? t.weeks / (pts - 1) : 1;
+      const labels = [], data = [];
+      for (let i = 0; i < pts; i++) {
+        labels.push(i === 0 ? 'Dziś' : `T${Math.round(i * step)}`);
+        data.push(p.goal === 'maintain' ? p.weight : p.goal === 'cut' ? Math.max(p.targetWeight, +(p.weight - i * step * p.weeklyRate).toFixed(1)) : Math.min(p.targetWeight, +(p.weight + i * step * p.weeklyRate).toFixed(1)));
+      }
+      weightChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: { labels, datasets: [{ data, borderColor: '#FF5C35', backgroundColor: 'rgba(255,92,53,0.12)', fill: true, tension: 0.35, borderWidth: 3 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+    }
+
+    // =========================================================================
+    // 12. RENDER I START
+    // =========================================================================
+    function render() {
+      if (!state) return;
+      updateChrome();
+      const el = document.getElementById('app-content');
+      if (state.activeTab === 'dashboard') { el.innerHTML = renderDashboard(); initDailyProgressChart(); }
+      else if (state.activeTab === 'meals') el.innerHTML = renderMeals();
+      else if (state.activeTab === 'workout') el.innerHTML = renderWorkout();
+      else if (state.activeTab === 'converter') { el.innerHTML = renderConverter(); calcMet(); calcSwap(); calcRefeed(); calcUnits(); }
+      else if (state.activeTab === 'shopping') el.innerHTML = renderShopping();
+      else if (state.activeTab === 'profile') { el.innerHTML = renderProfile(); initWeightChart(); }
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('recipe-modal').addEventListener('click', e => { if (e.target.id === 'recipe-modal') closeModal(); });
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem(SESSION_KEY);
+      if (saved && getUsers()[saved]) loginAs(saved);
+    });
+  </script>
+</body>
+</html>
